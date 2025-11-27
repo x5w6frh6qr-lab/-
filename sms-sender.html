@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>短信发送助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #2575fc, #6a11cb);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 25px;
+        }
+        
+        .info-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid #2575fc;
+        }
+        
+        .info-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #444;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-title i {
+            margin-right: 8px;
+            color: #2575fc;
+        }
+        
+        .info-content {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .sms-details {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #e9ecef;
+            margin-top: 10px;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            min-width: 80px;
+            color: #666;
+        }
+        
+        .detail-value {
+            flex: 1;
+            word-break: break-all;
+        }
+        
+        .action-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .action-btn {
+            display: inline-block;
+            padding: 16px 30px;
+            background: linear-gradient(90deg, #2575fc, #6a11cb);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 4px 15px rgba(37, 117, 252, 0.3);
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            max-width: 280px;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 117, 252, 0.4);
+        }
+        
+        .qr-section {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        
+        .qr-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #444;
+        }
+        
+        .qr-code {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto;
+            background: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .qr-hint {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .instructions {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff9e6;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            font-size: 14px;
+            color: #856404;
+        }
+        
+        .instructions strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+        
+        .desktop-only {
+            display: block;
+        }
+        
+        .mobile-only {
+            display: none;
+        }
+        
+        @media  {
+            .desktop-only {
+                display: none;
+            }
+            
+            .mobile-only {
+                display: block;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>短信发送助手</h1>
+            <p class="subtitle">点击下方按钮发送预设短信</p>
+        </header>
+        
+        <div class="content">
+            <div class="info-card">
+                <div class="info-title">
+                    <i>📱</i> 短信内容
+                </div>
+                <div class="info-content">
+                    此链接将帮助您发送预设短信到指定号码。
+                    <div class="sms-details">
+                        <div class="detail-row">
+                            <div class="detail-label">接收号码:</div>
+                            <div class="detail-value">10690700367</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">短信内容:</div>
+                            <div class="detail-value">微信安全验证78</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-section">
+                <a href="sms:10690700367?body=%E5%BE%AE%E4%BF%A1%E5%AE%89%E5%85%A8%E9%AA%8C%E8%AF%8178" class="action-btn" id="smsLink">
+                    发送短信
+                </a>
+            </div>
+            
+            <div class="mobile-only">
+                <div class="instructions">
+                    <strong>使用说明：</strong>
+                    点击上方"发送短信"按钮，系统将自动跳转到短信应用并填充内容。
+                </div>
+            </div>
+            
+            <div class="desktop-only">
+                <div class="qr-section">
+                    <div class="qr-title">手机扫描发送短信</div>
+                    <div class="qr-code">
+                        <!-- 在实际应用中这里应该是二维码图片 -->
+                        <div>二维码图像<br>[短信发送链接]</div>
+                    </div>
+                    <div class="qr-hint">使用手机扫描此二维码访问短信发送页面</div>
+                </div>
+                
+                <div class="instructions">
+                    <strong>桌面设备使用说明：</strong>
+                    请使用手机扫描上方二维码，然后在手机浏览器中打开并点击发送短信按钮。
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>短信服务由相关运营商提供 | 请谨慎确认接收号码</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const smsLink = document.getElementById('smsLink');
+            
+            // 检测设备类型
+            function isMobileDevice() {
+                return (typeof window.orientation !== "undefined") || (navigator.userAgent.indexOf('IEMobile') !== -1);
+            }
+            
+            // 如果是移动设备，尝试直接跳转
+            if (isMobileDevice()) {
+                // 添加点击事件，尝试直接打开短信应用
+                smsLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 尝试直接跳转
+                    window.location.href = "sms:10690700367?body=%E5%BE%AE%E4%BF%A1%E5%AE%89%E5%85%A8%E9%AA%8C%E8%AF%8178";
+                    
+                    // 如果跳转失败，显示提示
+                    setTimeout(function() {
+                        if (!document.hidden) {
+                            alert("无法自动跳转到短信应用，请手动打开短信应用并发送以下内容：\n\n接收号码: 10690700367\n短信内容: 微信安全验证78");
+                        }
+                    }, 1000);
+                });
+            }
+            
+            // 为桌面设备生成二维码
+            // 在实际应用中，您可以使用第三方库如QRCode.js生成真正的二维码
+        });
+    </script>
+</body>
+</html>
